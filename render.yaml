@@ -1,0 +1,18 @@
+# Hosts the demo version with sample data. No Supabase details are needed.
+services:
+  - type: web
+    name: devmax-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    # The demo data is rebuilt each time the service starts.
+    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && gunicorn DevMax.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DEVMAX_DEMO
+        value: "1"
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

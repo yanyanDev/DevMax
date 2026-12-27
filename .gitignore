@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Local databases and uploads
+*.sqlite3
+media/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated files and logs
+staticfiles/
+*.log
+.codex-runserver.*
+node_modules/

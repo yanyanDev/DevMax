@@ -21,6 +21,14 @@ LEGACY_TABLES = [
 ]
 
 
+def drop_legacy_tables(apps, schema_editor):
+    # Only the original Supabase database ever had these tables.
+    if schema_editor.connection.vendor != "postgresql":
+        return
+    for table_name in LEGACY_TABLES:
+        schema_editor.execute(f'DROP TABLE IF EXISTS "{table_name}" CASCADE;')
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -28,9 +36,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunSQL(
-            sql=f'DROP TABLE IF EXISTS "{table_name}" CASCADE;',
-            reverse_sql=migrations.RunSQL.noop,
-        )
-        for table_name in LEGACY_TABLES
+        migrations.RunPython(drop_legacy_tables, migrations.RunPython.noop),
     ]
